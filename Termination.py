@@ -7,12 +7,15 @@ import pypdf
 from langchain.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 from langchain.schema.output_parser import StrOutputParser
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 LLM_MODEL_NAME = "gemini-2.5-flash"
 MAX_DOC_CHARS = 90000
-GOOGLE_API_KEY = "AIzaSyCE0XINJZ8XmqQCJEHQSpGlMhzJrCUqQ9Q" 
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 
 def extract_text_from_pdf_bytes(b: bytes):

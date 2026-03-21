@@ -3,19 +3,20 @@ import streamlit as st
 import io
 from pathlib import Path
 from difflib import SequenceMatcher
-import PyPDF2
-
+import pypdf
 from langchain.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 from langchain.schema.output_parser import StrOutputParser
+
 from langchain_google_genai import ChatGoogleGenerativeAI
+
 LLM_MODEL_NAME = "gemini-2.5-flash"
 MAX_DOC_CHARS = 90000
 GOOGLE_API_KEY = "AIzaSyCE0XINJZ8XmqQCJEHQSpGlMhzJrCUqQ9Q" 
 
 
 def extract_text_from_pdf_bytes(b: bytes):
-    reader = PyPDF2.PdfReader(io.BytesIO(b))
+    reader = pypdf.PdfReader(io.BytesIO(b))
     pages = []
     for p in reader.pages:
         try:
